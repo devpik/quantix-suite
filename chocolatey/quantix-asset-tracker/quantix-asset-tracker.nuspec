@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>quantix-asset-tracker</id>
+    <version>1.3.5</version>
+    <title>Quantix Asset Tracker Agent</title>
+    <authors>Quantix Technology</authors>
+    <owners>Quantix Technology</owners>
+    <projectUrl>https://www.2048quantix.com/en/solutions/asset-tracker</projectUrl>
+    <packageSourceUrl>https://github.com/devpik/quantix-suite/tree/main/chocolatey/quantix-asset-tracker</packageSourceUrl>
+    <licenseUrl>https://www.2048quantix.com/legal.php?doc=terms&amp;lang=en</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Automated IT Asset Management (ITAM) agent with hardware/EDID discovery, offline QR labels and SHA-256 digital custody terms.</description>
+    <tags>itam asset-management inventory qr-code it-audit</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

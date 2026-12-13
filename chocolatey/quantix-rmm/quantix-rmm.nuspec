@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>quantix-rmm</id>
+    <version>1.6.0</version>
+    <title>Quantix RMM Agent</title>
+    <authors>Quantix Technology</authors>
+    <owners>Quantix Technology</owners>
+    <projectUrl>https://www.2048quantix.com/en/solutions/rmm</projectUrl>
+    <packageSourceUrl>https://github.com/devpik/quantix-suite/tree/main/chocolatey/quantix-rmm</packageSourceUrl>
+    <licenseUrl>https://www.2048quantix.com/legal.php?doc=terms&amp;lang=en</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Zero-RCE 24/7 Remote Monitoring and Management (RMM) agent with synthetic HTTP/SSL/TCP checks, maintenance windows and patch management.</description>
+    <tags>rmm monitoring msp patch-management it-management</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>quantix-remote</id>
+    <version>1.5.5</version>
+    <title>Quantix Remoto</title>
+    <authors>Quantix Technology</authors>
+    <owners>Quantix Technology</owners>
+    <projectUrl>https://www.2048quantix.com/en/solutions/remote</projectUrl>
+    <packageSourceUrl>https://github.com/devpik/quantix-suite/tree/main/chocolatey/quantix-remote</packageSourceUrl>
+    <licenseUrl>https://www.2048quantix.com/legal.php?doc=terms&amp;lang=en</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Low-latency remote desktop and unattended IT support with dedicated relay servers, UAC elevation, corporate address books and audit logs.</description>
+    <tags>remote-desktop remote-support msp helpdesk unattended-access</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

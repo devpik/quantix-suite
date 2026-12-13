@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>quantix-backup</id>
+    <version>3.2.1</version>
+    <title>Quantix Backup Cloud</title>
+    <authors>Quantix Technology</authors>
+    <owners>Quantix Technology</owners>
+    <projectUrl>https://www.2048quantix.com/en/solutions/backup</projectUrl>
+    <packageSourceUrl>https://github.com/devpik/quantix-suite/tree/main/chocolatey/quantix-backup</packageSourceUrl>
+    <licenseUrl>https://www.2048quantix.com/legal.php?doc=terms&amp;lang=en</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Enterprise 3-2-1 backup with Zstandard deduplication, client-side AES-256 encryption, anti-ransomware Backup Shield and Microsoft 365 support.</description>
+    <tags>backup cloud-backup ransomware restic disaster-recovery microsoft-365</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
