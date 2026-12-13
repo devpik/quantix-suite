@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>quantix-pdf</id>
-    <version>4.0.2.0</version>
+    <version>4.0.2</version>
     <title>Quantix PDF Pro &amp; Sign</title>
     <authors>Quantix Technology</authors>
     <owners>Quantix Technology</owners>
