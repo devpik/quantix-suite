@@ -2,15 +2,19 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>quantix-pdf</id>
-    <version>4.0.2</version>
+    <version>4.1.5.0</version>
     <title>Quantix PDF Pro &amp; Sign</title>
     <authors>Quantix Technology</authors>
     <owners>Quantix Technology</owners>
     <projectUrl>https://www.2048quantix.com/en/solutions/pdf</projectUrl>
+    <iconUrl>https://pdf.2048quantix.com/pwa-icon-512.png</iconUrl>
     <packageSourceUrl>https://github.com/devpik/quantix-suite/tree/main/chocolatey/quantix-pdf</packageSourceUrl>
+    <docsUrl>https://pdf.2048quantix.com/en/tools/</docsUrl>
     <licenseUrl>https://www.2048quantix.com/legal.php?doc=terms&amp;lang=en</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <description>Enterprise browser PDF studio and native Windows PKI / X.509 (PAdES) / ICP-Brasil digital signature platform with Intune &amp; AD GPO deployment.</description>
+    <summary>Enterprise PDF Studio and native Windows PKI / X.509 (PAdES) / ICP-Brasil digital signature agent.</summary>
+    <description>Quantix PDF Pro &amp; Sign combines a browser-based PDF studio (16 free zero-upload client-side PDF tools including merge, split, compress, PJe/court size limits, OCR, redact/sanitize, Bates numbering, and signature inspection) with a native Windows PKI / X.509 (PAdES) / ICP-Brasil A1/A3 digital signature agent. Free tier includes local browser editing and basic PKI signing; paid enterprise plans add multi-party cloud signing envelopes, centralized audit trails, and Intune / AD GPO fleet deployment.</description>
+    <releaseNotes>v4.1.5.0: Signed Windows agent release with hardened update guard, PAdES A1/A3 certificate bridge improvements, and companion 16 zero-upload web microtools across 7 languages.</releaseNotes>
     <tags>pdf pdf-editor digital-signature pades icp-brasil pki</tags>
   </metadata>
   <files>
