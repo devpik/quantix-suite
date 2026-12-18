@@ -1,6 +1,9 @@
 $ErrorActionPreference = 'Stop'
-$toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$exePath  = Join-Path $toolsDir 'QuantixRemoto.exe'
+$workDir = Join-Path $env:TEMP 'quantix-remote-1.5.5'
+if (-not (Test-Path $workDir)) {
+  New-Item -ItemType Directory -Path $workDir -Force | Out-Null
+}
+$exePath = Join-Path $workDir 'QuantixRemoto.exe'
 
 Get-ChocolateyWebFile `
   -PackageName 'quantix-remote' `
@@ -9,29 +12,33 @@ Get-ChocolateyWebFile `
   -Checksum64 '89889fdeb84a2115a1ac53255a62212bcccf8a50418aba6068aeda65a98b0ebf' `
   -ChecksumType64 'sha256'
 
-$p = Start-Process -FilePath $exePath -ArgumentList '--silent-install' -NoNewWindow -PassThru
+$p = Start-Process -FilePath $exePath -ArgumentList '--silent-install' -WorkingDirectory $workDir -PassThru
 $null = $p.Handle
-$finished = $p.WaitForExit(120000)
-
-$installedExe = Join-Path $env:ProgramFiles 'QuantixRemoto\QuantixRemoto.exe'
-$uninstallKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\QuantixRemoto'
-
+$finished = $p.WaitForExit(30000)
 if ($finished) {
   $p.WaitForExit()
   $code = $p.ExitCode
   if ($code -notin @(0, 3010)) {
     throw "QuantixRemoto installer exited with code $code"
   }
-} else {
-  if ((Test-Path $installedExe) -and (Test-Path $uninstallKey)) {
-    try { $p.Kill() } catch {}
-  } else {
-    try { $p.Kill() } catch {}
-    throw "QuantixRemoto silent install timed out without completing installation."
-  }
 }
 
-if (-not (Test-Path $installedExe)) {
-  throw "QuantixRemoto installation verification failed: $installedExe not found."
+$installedExe = Join-Path $env:ProgramFiles 'QuantixRemoto\QuantixRemoto.exe'
+$uninstallKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\QuantixRemoto'
+
+$deadline = (Get-Date).AddSeconds(90)
+$ready = $false
+while ((Get-Date) -lt $deadline) {
+  if ((Test-Path $installedExe) -and (Test-Path $uninstallKey)) {
+    $ready = $true
+    break
+  }
+  Start-Sleep -Seconds 2
 }
-Remove-Item -Path $exePath -Force -ErrorAction SilentlyContinue
+
+if (-not $ready) {
+  throw "QuantixRemoto installation verification failed within 90s: $installedExe or uninstall key not found."
+}
+
+Start-Sleep -Seconds 5
+Remove-Item -Path $workDir -Recurse -Force -ErrorAction SilentlyContinue
